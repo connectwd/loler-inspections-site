@@ -1,0 +1,370 @@
+
+/* ========================================
+   Equipment directory page
+======================================== */
+
+.equipment-hero {
+  min-height: clamp(27rem, 35vw, 34rem);
+  display: grid;
+  grid-template-columns: minmax(21rem, 1fr) minmax(0, 1.18fr);
+  background: var(--canvas);
+}
+
+.equipment-hero__content {
+  width: min(100%, 35rem);
+  align-self: center;
+  justify-self: end;
+  padding: var(--space-8);
+  padding-right: var(--space-8);
+}
+
+.equipment-hero__intro {
+  max-width: 42ch;
+  margin-bottom: var(--space-4);
+  color: var(--ink);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.equipment-hero__content > p:not(.eyebrow) {
+  max-width: 48ch;
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+}
+
+.equipment-hero__image {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--navy);
+  -webkit-mask-image: linear-gradient(to left, black, transparent);
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+.equipment-hero__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 27rem;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* ========================================
+   Introduction
+======================================== */
+
+.equipment-intro {
+  padding: var(--space-16) var(--space-6) var(--space-8);
+}
+
+.equipment-intro__content {
+  width: min(100%, 60rem);
+  margin-inline: 20rem;
+}
+
+.equipment-intro__content .eyebrow {
+  /* justify-content: center; */
+}
+
+.equipment-intro__content h2 {
+  max-width: 32ch;
+  /* margin-inline: auto; */
+
+}
+
+.equipment-intro__content p:not(.eyebrow) {
+  /* max-width: 68ch; */
+  margin-inline: auto;
+  color: var(--muted);
+}
+
+
+/* ========================================
+   Equipment cards
+======================================== */
+
+.equipment-grid-section {
+  padding: var(--space-8) var(--space-6) var(--space-16);
+}
+
+.equipment-grid {
+  width: min(100%, 77rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-inline: auto;
+}
+
+.equipment-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  background: var(--white);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.equipment-card:hover {
+  border-color: var(--navy);
+  box-shadow: 0 5px 18px rgb(20 50 78 / 9%);
+  transform: translateY(-2px);
+}
+
+.equipment-card:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+
+.equipment-card__image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.equipment-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.equipment-card:hover .equipment-card__image img {
+  transform: scale(1.025);
+}
+
+.equipment-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-6);
+}
+
+.equipment-card__content h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--step-1);
+}
+
+.equipment-card__content p {
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.65;
+}
+
+.equipment-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  color: var(--navy);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.equipment-card__link span {
+  color: var(--gold);
+  font-size: var(--step-1);
+  line-height: 1;
+}
+
+
+/* ========================================
+   Scope information
+======================================== */
+
+.equipment-notice {
+  padding: var(--space-12) var(--space-6);
+  background: var(--tint);
+}
+
+.equipment-notice__content {
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  padding-left: var(--space-6);
+  border-left: 2px solid var(--gold);
+}
+
+.equipment-notice__content h2 {
+  font-size: var(--step-2);
+}
+
+.equipment-notice__content p:not(.eyebrow) {
+  max-width: 68ch;
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+}
+
+.equipment-notice__content p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   Enquiry CTA
+======================================== */
+
+.equipment-cta {
+  padding: var(--space-16) var(--space-6);
+  background: var(--canvas);
+}
+
+.equipment-cta__content {
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.equipment-cta__content .eyebrow {
+  justify-content: center;
+}
+
+.equipment-cta__content h2 {
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+.equipment-cta__content p:not(.eyebrow) {
+  max-width: 62ch;
+  margin: 0 auto var(--space-6);
+  color: var(--muted);
+}
+
+
+/* ========================================
+   Tablet
+======================================== */
+
+@media (max-width: 860px) {
+  .equipment-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .equipment-hero__content {
+    padding: var(--space-8);
+  }
+
+  .equipment-hero__image {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .equipment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .equipment-card__content {
+    padding: var(--space-4);
+  }
+}
+
+
+/* ========================================
+   Mobile
+======================================== */
+
+@media (max-width: 620px) {
+  .equipment-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .equipment-hero__content {
+    width: 100%;
+    padding: var(--space-12) var(--space-4) var(--space-8);
+  }
+
+  .equipment-hero__image {
+    min-height: 17rem;
+  }
+
+  .equipment-hero__image img {
+    min-height: 17rem;
+    max-height: 22rem;
+  }
+
+  .equipment-intro {
+    padding: var(--space-12) var(--space-4) var(--space-6);
+    text-align: left;
+  }
+
+  .equipment-intro__content .eyebrow {
+    justify-content: flex-start;
+  }
+
+  .equipment-grid-section {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+
+  .equipment-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .equipment-card {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .equipment-card__image {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .equipment-card__content {
+    padding: var(--space-4);
+  }
+
+  .equipment-card__content h3 {
+    font-size: var(--step-0);
+  }
+
+  .equipment-card__content p {
+    margin-bottom: var(--space-3);
+    font-size: 0.75rem;
+  }
+
+  .equipment-card__link {
+    font-size: 0.75rem;
+  }
+
+  .equipment-notice {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .equipment-notice__content {
+    padding-left: var(--space-4);
+  }
+
+  .equipment-cta {
+    padding: var(--space-12) var(--space-4);
+  }
+}
+
+
+/* ========================================
+   Reduced motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .equipment-card,
+  .equipment-card__image img {
+    transition: none;
+  }
+
+  .equipment-card:hover,
+  .equipment-card:hover .equipment-card__image img {
+    transform: none;
+  }
+}

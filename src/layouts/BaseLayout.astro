@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { site } from '../content/site';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
@@ -77,6 +79,8 @@ const serviceSchema = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader/>
     <slot />
+    <SiteFooter/>
   </body>
 </html>

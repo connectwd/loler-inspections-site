@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { base } from "astro:config/client";
+import { site } from "../../content/site";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+
+const equipment = await getCollection("equipment");
+const ordered = [...equipment].sort(
+  (a, b) =>
+    (a.data.order ?? 0) - (b.data.order ?? 0) || a.id.localeCompare(b.id),
+);
+
+console.log(base)
+---
+
+<BaseLayout
+  title={`Equipment guides | ${site.company.name}`}
+  description="General information about lifting equipment and LOLER thorough examinations. These guides are educational and do not confirm that an equipment type is within our inspection scope — contact us to ask about your equipment."
+>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="equipment-hero">
+      <div class="equipment-hero__content">
+        <span class="eyebrow">
+          <span aria-hidden="true"></span>
+          Equipment guides
+        </span>
+
+        <h1>Lifting Equipment Guides</h1>
+
+        <p class="equipment-hero__intro">
+          Understand the lifting equipment you use, the LOLER requirements that
+          apply to it, and what to expect from a thorough examination.
+        </p>
+
+        <p>
+          Explore our equipment guides for practical information about lifting
+          equipment, examination requirements and maintaining safe working
+          practices.
+        </p>
+
+        <a href="#equipment-guides" class="button">
+          Explore equipment guides
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="equipment-hero__image">
+        <img
+          src="/images/equipment/lifting-equipment-hero.jpg"
+          alt="Industrial lifting equipment used in a working environment"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="equipment-intro" id="equipment-guides">
+      <div class="equipment-intro__content">
+        <span class="eyebrow">Explore our guides</span>
+
+        <h2>Information about the equipment you rely on</h2>
+
+        <p>
+          LOLER applies to a wide range of lifting equipment and lifting
+          accessories. Understanding the requirements can help you manage your
+          responsibilities, plan examinations and keep equipment safe to use.
+        </p>
+
+        <p>
+          Select an equipment guide below to learn more about its use, relevant
+          examination requirements and the considerations involved in keeping it
+          compliant.
+        </p>
+      </div>
+    </section>
+
+    <!-- Equipment cards -->
+    <section class="equipment-grid-section">
+      <div class="equipment-grid">
+        {ordered.map((entry) => (
+          <a href={base + `equipment-guides/${entry.id}/`} class="equipment-card">
+            <div class="equipment-card__image">
+              <img
+                src={`/images/equipment/${entry.id}.jpg`}
+                alt={entry.data.title}
+                loading="lazy"
+              />
+            </div>
+
+            <div class="equipment-card__content">
+              <h3>{entry.data.title}</h3>
+
+              <p>{entry.data.description}</p>
+
+              <span class="equipment-card__link">
+                Find out more
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Scope disclaimer -->
+    <section class="equipment-notice">
+      <div class="equipment-notice__content">
+        <span class="eyebrow">Important information</span>
+
+        <h2>Not sure what applies to your equipment?</h2>
+
+        <p>
+          LOLER requirements depend on the equipment, how it is used and the
+          lifting operation being carried out. Not every item of equipment is
+          subject to the same requirements.
+        </p>
+
+        <p>
+          If you are unsure whether your equipment requires a thorough
+          examination, get in touch and we can help clarify the requirements.
+        </p>
+      </div>
+    </section>
+
+    <!-- Enquiry CTA -->
+    <section class="equipment-cta">
+      <div class="equipment-cta__content">
+        <span class="eyebrow">Need a thorough examination?</span>
+
+        <h2>Make sure your lifting equipment is safe and compliant</h2>
+
+        <p>
+          We provide independent LOLER thorough examination services across the
+          UK. Contact us to discuss your equipment and examination requirements.
+        </p>
+
+        <a href="/#contact" class="button">
+          Enquire about an inspection
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

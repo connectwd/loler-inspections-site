@@ -6,7 +6,6 @@ import safeContractor from '../assets/safecontractor-approved.png';
 import dbsCheck from '../assets/enhanced-dbs-check-transparent.png';
 import forkLift from '../assets/pexels-caleboquendo-34585143.jpg';
 import fallProtection from '../assets/fall-protection.jpg';
-import logo from '../assets/loler-inspections-logo.jpg';
 
 export const site = {
   company: {
@@ -122,6 +121,6 @@ export const site = {
     description: 'LOLER thorough examinations and lifting-equipment inspections. Based in Wakefield and serving customers nationwide across the UK.',
     candidateDomain: 'https://loler-inspections.com',
     domainVerified: true,
-    socialImage: logo,
+    socialImage: logoImage,
   },
 } as const;

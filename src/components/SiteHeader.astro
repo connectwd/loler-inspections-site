@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../content/site';
+
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label={`${site.company.name} home`}>
+      <Image
+        src={site.assets.logo}
+        alt={site.assets.logoAlt}
+        width={280}
+        height={140}
+        class="brand-logo"
+      />
+    </a>
+    <a class="button button-small header-cta" href="#contact"
+      >{site.hero.action}</a
+    >
+    <button
+      class="menu-toggle"
+      id="menu-toggle-button"
+      type="button"
+      aria-controls="primary-navigation"
+      aria-expanded="false"
+      hidden>Menu</button
+    >
+    <nav
+      class="primary-nav"
+      id="primary-navigation"
+      aria-label="Primary navigation"
+    >
+      {site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const headerCta = document.querySelector(".header-cta");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const primaryNavigation = document.querySelector("#primary-navigation");
+
+  if (header && menuToggle && primaryNavigation) {
+    const isMobileMenuOpen = () =>
+      window.matchMedia("(max-width: 620px)").matches &&
+      header.classList.contains("is-menu-open");
+
+    const closeMenu = (restoreFocus = true) => {
+      header.classList.remove("is-menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus && menuToggle instanceof HTMLElement)
+        menuToggle.focus({ preventScroll: true });
+    };
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("is-menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    headerCta?.addEventListener("click", () => {
+      if (isMobileMenuOpen()) closeMenu(false);
+    });
+
+    primaryNavigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        if (!isMobileMenuOpen()) return;
+
+        const url = new URL(link.href);
+        const isSamePage =
+          url.origin === location.origin &&
+          url.pathname === location.pathname &&
+          url.search === location.search;
+        const target =
+          isSamePage && link.hash
+            ? document.getElementById(decodeURIComponent(link.hash.slice(1)))
+            : null;
+
+        if (!target) {
+          closeMenu();
+          return;
+        }
+
+        event.preventDefault();
+        closeMenu(false);
+        history.pushState(null, "", link.hash);
+        target.scrollIntoView();
+
+        const headingId = target
+          .getAttribute("aria-labelledby")
+          ?.split(/\s+/)[0];
+        const destination = headingId
+          ? (document.getElementById(headingId) ?? target)
+          : target;
+        if (!destination.hasAttribute("tabindex"))
+          destination.setAttribute("tabindex", "-1");
+        destination.focus({ preventScroll: true });
+      });
+    });
+
+    header.classList.add("is-menu-enhanced");
+    if (menuToggle instanceof HTMLElement) menuToggle.hidden = false;
+  }
+</script>
